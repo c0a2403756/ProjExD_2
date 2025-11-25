@@ -24,6 +24,11 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]: #lec03 画面外判定
 
 
 def gameover(screen: pg.Surface) -> None: #ex01 ゲームオーバー画面
+    """
+    ・引数：screen
+    ・戻り値：なし
+    ・ゲームオーバー画面表示プログラムをまとめた関数
+    """
     go_img = pg.Surface((WIDTH, HEIGHT))
     pg.draw.rect(go_img, (0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
     font = pg.font.Font(None, 80)
@@ -38,6 +43,11 @@ def gameover(screen: pg.Surface) -> None: #ex01 ゲームオーバー画面
 
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    ・引数：なし
+    ・戻り値：爆弾の画像のリストと移動速度倍率のリストの、タプル
+    ・爆弾のサイズ変更、移動速度変更プログラムの値を定義する関数
+    """
     bb_imgs = []
     for r in range(1,9):
         bb_img = pg.Surface((20+10*r, 20+10*r))
@@ -49,6 +59,11 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
 
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """
+    ・引数：なし
+    ・戻り値：キー→移動方向のタプル、値→画像データの辞書
+    ・移動方向別のこうかとんの画像を定義する関数
+    """
     kk_dict = {
         (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
         (-5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
