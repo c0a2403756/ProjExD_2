@@ -37,6 +37,17 @@ def gameover(screen: pg.Surface) -> None: #ex01 ゲームオーバー画面
     time.sleep(5)
 
 
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    bb_imgs = []
+    for r in range(1,9):
+        bb_img = pg.Surface((20+10*r, 20+10*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10+5*r, 10+5*r), 10+5*r)
+        bb_img.set_colorkey((0, 0, 0))
+        bb_imgs.append(bb_img)
+    bb_accs = [1+x/2 for x in range(8)]
+    return bb_imgs, bb_accs
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -51,6 +62,9 @@ def main():
     bb_rct.center = random.randint(0, WIDTH), random.randint(0, HEIGHT)
     vx = 5
     vy = 5
+    bb_imgs = init_bb_imgs()[0]
+    accs = init_bb_imgs()[1]
+
 
     clock = pg.time.Clock()
     tmr = 0
@@ -94,7 +108,12 @@ def main():
             vx*=-1
         if not tate:
             vy*=-1
-        bb_rct.move_ip(vx, vy)
+        vx_a = vx*accs[min(tmr//100,7)]
+        vy_a = vy*accs[min(tmr//100,7)]
+        bb_img = bb_imgs[min(tmr//100,7)]
+        bb_rct.width = bb_img.get_rect().width
+        bb_rct.height = bb_img.get_rect().height
+        bb_rct.move_ip(vx_a, vy_a)
         screen.blit(bb_img, bb_rct)
         pg.display.update()
         tmr += 1
