@@ -2,6 +2,7 @@ import os
 import sys
 import pygame as pg
 import random
+import time
 
 
 WIDTH, HEIGHT = 1100, 650
@@ -20,6 +21,20 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]: #lec03 画面外判定
     if rct.top < 0 or HEIGHT < rct.bottom:
         tate = False
     return yoko, tate
+
+
+def gameover(screen: pg.Surface) -> None: #ex01 ゲームオーバー画面
+    go_img = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(go_img, (0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
+    font = pg.font.Font(None, 80)
+    go_txt = font.render("Game Over", True, (255, 255, 255))
+    go_img.blit(go_txt, [WIDTH/2-120, HEIGHT/2-40])
+    gok_img = pg.image.load("fig/8.png")
+    go_img.blit(gok_img, [WIDTH/2-200, HEIGHT/2-40])
+    go_img.blit(gok_img, [WIDTH/2+200, HEIGHT/2-40])
+    screen.blit(go_img, [0, 0])
+    pg.display.update()
+    time.sleep(5)
 
 
 def main():
@@ -44,8 +59,9 @@ def main():
             if event.type == pg.QUIT: 
                 return
             
-        if kk_rct.colliderect(bb_rct):
+        if kk_rct.colliderect(bb_rct): #lec04 ゲームオーバー設定
             print("game over")
+            gameover(screen)
             return
         screen.blit(bg_img, [0, 0]) 
 
