@@ -48,6 +48,21 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     return bb_imgs, bb_accs
 
 
+def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    kk_dict = {
+        (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
+        (-5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
+        (-5, 5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 45, 0.9),
+        (0, 5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 90, 0.9),
+        (5, 5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 135, 0.9),
+        (5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 180, 0.9),
+        (5, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 225, 0.9),
+        (0, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 270, 0.9),
+        (-5, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 315, 0.9),
+    }
+    return kk_dict
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -64,7 +79,7 @@ def main():
     vy = 5
     bb_imgs = init_bb_imgs()[0]
     accs = init_bb_imgs()[1]
-
+    kk_imgs=get_kk_imgs()
 
     clock = pg.time.Clock()
     tmr = 0
@@ -100,6 +115,8 @@ def main():
         # if key_lst[pg.K_RIGHT]:
         #     sum_mv[0] += 5
         kk_rct.move_ip(sum_mv)
+        sum_mv_t = tuple(sum_mv)
+        kk_img = kk_imgs[sum_mv_t]
         if check_bound(kk_rct) != (True, True):
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
         screen.blit(kk_img, kk_rct)
